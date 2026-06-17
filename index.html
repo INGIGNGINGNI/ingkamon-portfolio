@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ingkamon — Web Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ============ Design Tokens (from DESIGN spec) ============ */
+  :root {
+    /* Colors */
+    --primary: #0066cc;
+    --primary-focus: #0071e3;
+    --primary-on-dark: #2997ff;
+    --ink: #1d1d1f;
+    --body: #1d1d1f;
+    --body-on-dark: #ffffff;
+    --body-muted: #cccccc;
+    --ink-muted-80: #333333;
+    --ink-muted-48: #7a7a7a;
+    --divider-soft: #f0f0f0;
+    --hairline: #e0e0e0;
+    --canvas: #ffffff;
+    --canvas-parchment: #f5f5f7;
+    --surface-pearl: #fafafc;
+    --surface-tile-1: #272729;
+    --surface-tile-2: #2a2a2c;
+    --surface-tile-3: #252527;
+    --surface-black: #000000;
+    --surface-chip-translucent: rgba(210, 210, 215, 0.64);
+    --on-primary: #ffffff;
+
+    /* Radius */
+    --r-xs: 5px;
+    --r-sm: 8px;
+    --r-md: 11px;
+    --r-lg: 18px;
+    --r-pill: 9999px;
+
+    /* Spacing */
+    --s-xxs: 4px;
+    --s-xs: 8px;
+    --s-sm: 12px;
+    --s-md: 17px;
+    --s-lg: 24px;
+    --s-xl: 32px;
+    --s-xxl: 48px;
+    --s-section: 80px;
+
+    /* Shadow — the ONE drop-shadow, product imagery only */
+    --product-shadow: rgba(0, 0, 0, 0.22) 3px 5px 30px 0;
+
+    --font-display: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-text: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-text);
+    color: var(--body);
+    background: var(--canvas);
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "ss03";
+  }
+
+  /* ============ Typography helpers ============ */
+  .hero-display {
+    font-family: var(--font-display);
+    font-size: 56px; font-weight: 600; line-height: 1.07; letter-spacing: -0.84px;
+  }
+  .display-lg {
+    font-family: var(--font-display);
+    font-size: 40px; font-weight: 600; line-height: 1.10; letter-spacing: -0.4px;
+  }
+  .display-md {
+    font-family: var(--font-text);
+    font-size: 34px; font-weight: 600; line-height: 1.47; letter-spacing: -0.374px;
+  }
+  .lead {
+    font-family: var(--font-display);
+    font-size: 28px; font-weight: 400; line-height: 1.14; letter-spacing: 0.196px;
+  }
+  .lead-airy {
+    font-family: var(--font-text);
+    font-size: 24px; font-weight: 300; line-height: 1.5;
+  }
+  .tagline {
+    font-family: var(--font-display);
+    font-size: 21px; font-weight: 600; line-height: 1.19; letter-spacing: 0.231px;
+  }
+  .body-strong { font-size: 17px; font-weight: 600; line-height: 1.24; letter-spacing: -0.374px; }
+  .body-copy   { font-size: 17px; font-weight: 400; line-height: 1.44; letter-spacing: -0.374px; }
+  .caption     { font-size: 14px; font-weight: 400; line-height: 1.43; letter-spacing: -0.224px; }
+  .caption-strong { font-size: 14px; font-weight: 600; line-height: 1.29; letter-spacing: -0.224px; }
+  .fine-print  { font-size: 12px; font-weight: 400; line-height: 1.0; letter-spacing: -0.12px; }
+
+  /* ============ Global Nav ============ */
+  .global-nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--surface-black);
+    color: var(--body-on-dark);
+    height: 44px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .global-nav__inner {
+    width: 100%; max-width: 1024px;
+    padding: 0 var(--s-lg);
+    display: flex; align-items: center; gap: 28px;
+  }
+  .global-nav__logo {
+    font-family: var(--font-display);
+    font-size: 17px; font-weight: 600; letter-spacing: -0.374px;
+    color: var(--body-on-dark); text-decoration: none;
+  }
+  .global-nav__links {
+    display: flex; align-items: center; gap: 22px; margin-left: 8px;
+  }
+  .global-nav a.nav-link {
+    font-size: 12px; font-weight: 400; line-height: 1.0; letter-spacing: -0.12px;
+    color: var(--body-on-dark); text-decoration: none; opacity: 0.85;
+  }
+  .global-nav a.nav-link:active { opacity: 1; }
+  .global-nav__spacer { flex: 1; }
+  .nav-icon {
+    color: var(--body-on-dark); opacity: 0.85;
+    display: inline-flex; width: 16px; height: 16px;
+  }
+
+  /* ============ Sub Nav Frosted ============ */
+  .sub-nav {
+    position: sticky; top: 44px; z-index: 90;
+    height: 52px;
+    background: rgba(245, 245, 247, 0.8);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .sub-nav__inner {
+    width: 100%; max-width: 1024px;
+    padding: 0 var(--s-lg);
+    display: flex; align-items: center;
+  }
+  .sub-nav__name { color: var(--ink); }
+  .sub-nav__spacer { flex: 1; }
+  .sub-nav__links { display: flex; align-items: center; gap: 28px; }
+  .sub-nav__links a {
+    font-size: 14px; font-weight: 400; letter-spacing: -0.224px;
+    color: var(--ink); text-decoration: none; opacity: 0.85;
+  }
+  .sub-nav__links a:active { opacity: 1; }
+
+  /* ============ Buttons ============ */
+  .btn { cursor: pointer; border: none; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; transition: transform 0.12s ease; }
+  .btn:active { transform: scale(0.95); }
+  .btn:focus-visible { outline: 2px solid var(--primary-focus); outline-offset: 2px; }
+
+  .btn-primary {
+    background: var(--primary); color: var(--on-primary);
+    font-size: 17px; font-weight: 400; letter-spacing: -0.374px;
+    border-radius: var(--r-pill); padding: 11px 22px;
+  }
+  .btn-secondary-pill {
+    background: transparent; color: var(--primary);
+    border: 1px solid var(--primary);
+    font-size: 17px; font-weight: 400; letter-spacing: -0.374px;
+    border-radius: var(--r-pill); padding: 10px 21px;
+  }
+  .btn-secondary-pill.on-dark { color: var(--primary-on-dark); border-color: var(--primary-on-dark); }
+
+  .text-link {
+    color: var(--primary); text-decoration: none;
+    font-size: 17px; font-weight: 400; letter-spacing: -0.374px;
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+  .text-link.on-dark { color: var(--primary-on-dark); }
+  .text-link .chev { transition: transform 0.12s ease; }
+  .text-link:active .chev { transform: translateX(2px); }
+
+  /* ============ Tile base ============ */
+  .tile {
+    padding: var(--s-section) var(--s-lg);
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+  }
+  .tile__inner { width: 100%; max-width: 980px; }
+  .tile--light      { background: var(--canvas);          color: var(--ink); }
+  .tile--parchment  { background: var(--canvas-parchment); color: var(--ink); }
+  .tile--dark       { background: var(--surface-tile-1);  color: var(--body-on-dark); }
+  .tile--dark-2     { background: var(--surface-tile-2);  color: var(--body-on-dark); }
+  .tile--dark-3     { background: var(--surface-tile-3);  color: var(--body-on-dark); }
+
+  .tile .eyebrow { color: var(--primary); margin-bottom: var(--s-sm); }
+  .tile--dark .eyebrow, .tile--dark-2 .eyebrow, .tile--dark-3 .eyebrow { color: var(--primary-on-dark); }
+  .tile h2 { margin-bottom: var(--s-md); }
+  .tile .sub { margin-bottom: var(--s-xl); }
+  .tile--dark .sub, .tile--dark-2 .sub, .tile--dark-3 .sub { color: var(--body-muted); }
+  .cta-row { display: flex; gap: var(--s-md); justify-content: center; flex-wrap: wrap; }
+
+  /* Hero specific */
+  .hero { padding-top: 96px; padding-bottom: 96px; }
+  .hero .lead { color: var(--ink-muted-80); }
+  .hero__avatar {
+    width: 132px; height: 132px; border-radius: var(--r-pill);
+    margin: 0 auto var(--s-xl);
+    background: linear-gradient(0deg, var(--canvas-parchment), var(--canvas-parchment));
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: var(--product-shadow);
+    font-family: var(--font-display); font-weight: 600; font-size: 52px;
+    color: var(--primary); letter-spacing: -1px;
+    background: #fafafc;
+  }
+
+  /* ============ Work grid (utility cards) ============ */
+  .work-grid {
+    width: 100%; max-width: 1024px;
+    margin: var(--s-xl) auto 0;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-lg);
+    text-align: left;
+  }
+  .work-card {
+    background: var(--canvas);
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-lg);
+    padding: var(--s-lg);
+  }
+  .work-card__thumb {
+    aspect-ratio: 1 / 1; border-radius: var(--r-sm);
+    margin-bottom: var(--s-md);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display); font-weight: 600; font-size: 40px;
+    color: var(--canvas);
+  }
+  .thumb-1 { background: linear-gradient(135deg, #0066cc, #2997ff); }
+  .thumb-2 { background: linear-gradient(135deg, #1d1d1f, #3a3a3c); }
+  .thumb-3 { background: linear-gradient(135deg, #f5f5f7, #d2d2d7); color: var(--ink) !important; }
+  .thumb-4 { background: linear-gradient(135deg, #2997ff, #5ac8fa); }
+  .thumb-5 { background: linear-gradient(135deg, #272729, #0066cc); }
+  .thumb-6 { background: linear-gradient(135deg, #fafafc, #e0e0e0); color: var(--ink) !important; }
+  .work-card h3 { margin-bottom: var(--s-xxs); }
+  .work-card .work-meta { color: var(--ink-muted-48); margin-bottom: var(--s-md); }
+
+  /* ============ Skills / capability rows ============ */
+  .skill-cols {
+    width: 100%; max-width: 980px; margin: var(--s-xl) auto 0;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-xl);
+    text-align: left;
+  }
+  .skill-cols .num { font-family: var(--font-display); font-weight: 600; font-size: 48px; color: var(--primary-on-dark); letter-spacing: -1px; margin-bottom: var(--s-xs); }
+  .skill-cols h4 { margin-bottom: var(--s-xs); }
+  .skill-cols p { color: var(--body-muted); }
+
+  /* ============ Quote ============ */
+  .quote-tile h2 { max-width: 880px; }
+
+  /* ============ Footer ============ */
+  .footer {
+    background: var(--canvas-parchment); color: var(--ink-muted-80);
+    padding: 64px var(--s-lg);
+    display: flex; justify-content: center;
+  }
+  .footer__inner { width: 100%; max-width: 1024px; }
+  .footer__cols {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-lg);
+    padding-bottom: var(--s-xl);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .footer__cols h5 { color: var(--ink); margin-bottom: var(--s-xs); }
+  .footer__cols a {
+    display: block; color: var(--ink-muted-80); text-decoration: none;
+    font-size: 12px; line-height: 2.41;
+  }
+  .footer__cols a:active { color: var(--ink); }
+  .footer__legal {
+    padding-top: var(--s-md); color: var(--ink-muted-48);
+    display: flex; justify-content: space-between; gap: var(--s-md); flex-wrap: wrap;
+  }
+
+  /* ============ Responsive ============ */
+  @media (max-width: 1068px) {
+    .hero-display { font-size: 40px; letter-spacing: -0.4px; }
+  }
+  @media (max-width: 833px) {
+    .global-nav__links, .sub-nav__links { display: none; }
+    .work-grid, .footer__cols { grid-template-columns: repeat(2, 1fr); }
+    .skill-cols { grid-template-columns: 1fr; gap: var(--s-lg); }
+  }
+  @media (max-width: 640px) {
+    .hero-display { font-size: 34px; }
+    .display-lg { font-size: 32px; }
+    .lead { font-size: 22px; }
+    .tile { padding: var(--s-xxl) var(--s-md); }
+    .work-grid, .footer__cols { grid-template-columns: 1fr; }
+    .footer__legal { flex-direction: column; }
+  }
+  @media (max-width: 419px) {
+    .hero-display { font-size: 28px; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- ============ Global Nav ============ -->
+  <nav class="global-nav">
+    <div class="global-nav__inner">
+      <a href="#top" class="global-nav__logo">Ingkamon</a>
+      <div class="global-nav__links">
+        <a href="#work" class="nav-link">Work</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </div>
+      <div class="global-nav__spacer"></div>
+      <span class="nav-icon" aria-hidden="true">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="7" cy="7" r="5"/><line x1="11" y1="11" x2="14.5" y2="14.5"/></svg>
+      </span>
+    </div>
+  </nav>
+
+  <!-- ============ Sub Nav Frosted ============ -->
+  <div class="sub-nav">
+    <div class="sub-nav__inner">
+      <span class="sub-nav__name tagline">Portfolio</span>
+      <div class="sub-nav__spacer"></div>
+      <div class="sub-nav__links">
+        <a href="#work">Selected Work</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+      </div>
+      <a href="#contact" class="btn btn-primary" style="margin-left:28px; padding:6px 16px; font-size:14px;">Get in touch</a>
+    </div>
+  </div>
+
+  <!-- ============ Hero (light) ============ -->
+  <section id="top" class="tile tile--light hero">
+    <div class="tile__inner">
+      <div class="hero__avatar">I</div>
+      <p class="eyebrow caption-strong">Web Designer · Bangkok</p>
+      <h1 class="hero-display" style="margin-bottom: var(--s-md);">Hi, I'm Ingkamon.<br>I design interfaces that get out of the way.</h1>
+      <p class="lead" style="margin-bottom: var(--s-xl); max-width: 720px; margin-left:auto; margin-right:auto;">
+        Photography-first, content-led web design — where the product speaks and the chrome disappears.
+      </p>
+      <div class="cta-row">
+        <a href="#work" class="btn btn-primary">View my work</a>
+        <a href="#contact" class="btn btn-secondary-pill">Contact me</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ About (dark) ============ -->
+  <section id="about" class="tile tile--dark">
+    <div class="tile__inner">
+      <p class="eyebrow caption-strong">About</p>
+      <h2 class="display-lg">Quiet typography.<br>Confident layout.</h2>
+      <p class="lead-airy sub" style="max-width: 760px; margin-left:auto; margin-right:auto;">
+        I'm a web designer with a focus on clarity and rhythm. I build edge-to-edge layouts framed by careful type and a single, deliberate accent — so every page reads like a gallery, not a billboard.
+      </p>
+      <a href="#skills" class="text-link on-dark">See how I work <span class="chev">›</span></a>
+    </div>
+  </section>
+
+  <!-- ============ Selected Work (parchment) ============ -->
+  <section id="work" class="tile tile--parchment">
+    <div class="tile__inner">
+      <p class="eyebrow caption-strong">Selected Work</p>
+      <h2 class="display-lg">Recent projects.</h2>
+      <p class="lead sub" style="color: var(--ink-muted-80); max-width:640px; margin:0 auto;">Six pieces across product, brand, and editorial.</p>
+    </div>
+
+    <div class="work-grid">
+      <article class="work-card">
+        <div class="work-card__thumb thumb-1">Au</div>
+        <h3 class="body-strong">Aurora Store</h3>
+        <p class="work-meta caption">E-commerce · UI Design</p>
+        <a href="#" class="text-link">View case <span class="chev">›</span></a>
+      </article>
+      <article class="work-card">
+        <div class="work-card__thumb thumb-2">Nx</div>
+        <h3 class="body-strong">Noir Editorial</h3>
+        <p class="work-meta caption">Publishing · Art Direction</p>
+        <a href="#" class="text-link">View case <span class="chev">›</span></a>
+      </article>
+      <article class="work-card">
+        <div class="work-card__thumb thumb-3">Pe</div>
+        <h3 class="body-strong">Pearl Studio</h3>
+        <p class="work-meta caption">Brand · Landing Page</p>
+        <a href="#" class="text-link">View case <span class="chev">›</span></a>
+      </article>
+      <article class="work-card">
+        <div class="work-card__thumb thumb-4">Sk</div>
+        <h3 class="body-strong">Sky Finance</h3>
+        <p class="work-meta caption">Fintech · Product Design</p>
+        <a href="#" class="text-link">View case <span class="chev">›</span></a>
+      </article>
+      <article class="work-card">
+        <div class="work-card__thumb thumb-5">Ho</div>
+        <h3 class="body-strong">Horizon OS</h3>
+        <p class="work-meta caption">Dashboard · Design System</p>
+        <a href="#" class="text-link">View case <span class="chev">›</span></a>
+      </article>
+      <article class="work-card">
+        <div class="work-card__thumb thumb-6">Le</div>
+        <h3 class="body-strong">Leaf &amp; Co.</h3>
+        <p class="work-meta caption">Sustainability · Web</p>
+        <a href="#" class="text-link">View case <span class="chev">›</span></a>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ Skills (dark-2) ============ -->
+  <section id="skills" class="tile tile--dark-2">
+    <div class="tile__inner">
+      <p class="eyebrow caption-strong">Skills</p>
+      <h2 class="display-lg">What I bring.</h2>
+    </div>
+    <div class="skill-cols">
+      <div>
+        <div class="num">01</div>
+        <h4 class="tagline">Interface Design</h4>
+        <p class="body-copy">Layout systems, typographic hierarchy, and component libraries built for scale and restraint.</p>
+      </div>
+      <div>
+        <div class="num">02</div>
+        <h4 class="tagline">Prototyping</h4>
+        <p class="body-copy">High-fidelity, interactive prototypes that communicate motion, state, and intent before a line of code.</p>
+      </div>
+      <div>
+        <div class="num">03</div>
+        <h4 class="tagline">Front-end Craft</h4>
+        <p class="body-copy">Pixel-accurate HTML &amp; CSS — responsive, accessible, and faithful to the design down to the last hairline.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Quote (dark-3) ============ -->
+  <section class="tile tile--dark-3 quote-tile">
+    <div class="tile__inner">
+      <h2 class="display-lg" style="margin:0 auto;">"Good design is as little design as possible — so the work can speak for itself."</h2>
+    </div>
+  </section>
+
+  <!-- ============ Contact (light) ============ -->
+  <section id="contact" class="tile tile--light">
+    <div class="tile__inner">
+      <p class="eyebrow caption-strong">Contact</p>
+      <h2 class="display-lg">Let's build something quiet and confident.</h2>
+      <p class="lead sub" style="color: var(--ink-muted-80); max-width:640px; margin:0 auto var(--s-xl);">
+        Available for freelance and full-time web design work.
+      </p>
+      <div class="cta-row">
+        <a href="mailto:ingkamon@efinancethai.com" class="btn btn-primary">Email me</a>
+        <a href="#work" class="btn btn-secondary-pill">Back to work</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Footer ============ -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__cols">
+        <div>
+          <h5 class="caption-strong">Navigate</h5>
+          <a href="#work">Work</a>
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div>
+          <h5 class="caption-strong">Services</h5>
+          <a href="#">Interface Design</a>
+          <a href="#">Prototyping</a>
+          <a href="#">Front-end</a>
+          <a href="#">Design Systems</a>
+        </div>
+        <div>
+          <h5 class="caption-strong">Elsewhere</h5>
+          <a href="#">Dribbble</a>
+          <a href="#">Behance</a>
+          <a href="#">LinkedIn</a>
+          <a href="#">Instagram</a>
+        </div>
+        <div>
+          <h5 class="caption-strong">Get in touch</h5>
+          <a href="mailto:ingkamon@efinancethai.com">ingkamon@efinancethai.com</a>
+          <a href="#">Bangkok, Thailand</a>
+        </div>
+      </div>
+      <div class="footer__legal">
+        <span class="fine-print">Copyright © 2026 Ingkamon. All rights reserved.</span>
+        <span class="fine-print">Designed with restraint.</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
